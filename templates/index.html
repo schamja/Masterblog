@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mein Masterblog</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Willkommen auf meinem Blog</h1>
+        <a href="{{ url_for('add') }}" class="button">Neuen Beitrag erstellen</a>
+    </header>
+
+    <main>
+        {% if posts %}
+            {% for post in posts %}
+                <article class="blog-post">
+                    <h2>{{ post.title }}</h2>
+                    <p><strong>Autor:</strong> {{ post.author }}</p>
+                    <p>{{ post.content }}</p>
+
+                    <div class="actions">
+                        <a href="{{ url_for('update', post_id=post.id) }}">Bearbeiten</a>
+                        <a href="{{ url_for('delete', post_id=post.id) }}" style="color: red;">Löschen</a>
+                    </div>
+                </article>
+                <hr>
+        <form action="/add" method="POST">
+    <button type="submit">Speichern</button>
+</form>
+
+        <div class="actions">
+    <a href="{{ url_for('like', post_id=post.id) }}" class="like-button">
+        👍 Likes: {{ post.get('likes', 0) }}
+    </a>
+</div>
+            {% endfor %}
+        {% else %}
+            <p>Noch keine Beiträge vorhanden. Schreib doch den ersten!</p>
+        {% endif %}
+    </main>
+</body>
+</html>

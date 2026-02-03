@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "author": "SCHAMJA",
+        "title": "Spielen",
+        "content": "spielen ist sehr gut\r\n",
+        "likes": 2
+    },
+    {
+        "id": 2,
+        "author": "qias",
+        "title": "game",
+        "content": "game ist nicht gut",
+        "likes": 3
+    },
+    {
+        "id": 3,
+        "author": "wais",
+        "title": "auto",
+        "content": "auto ist sch\u00f6n",
+        "likes": 1
+    }
+]
